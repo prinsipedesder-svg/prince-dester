@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Classroom Seat Plan Organizer</title>
+<link rel="icon" href="fin.jpeg" type="image/x-icon">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background-color: pink;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav.topnav {
+    background-color:violet;
+    overflow: visible;
+}
+nav.topnav::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+nav.topnav a {
+    float: left;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+nav.topnav a:hover {
+    background-color: violet;
+}
+
+.dropdown {
+    float: left;
+    position: relative;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffb6c1;
+    min-width: 200px;
+    z-index: 999;
+}
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    color: white;
+}
+.dropdown-content a:hover {
+    background-color: violet;
+}
+
+.container {
+    display: flex;
+}
+
+nav.sidebar {
+    width: 220px;
+    background: yellow;
+    padding: 20px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin-bottom: 10px;
+    cursor: pointer;
+    padding: 5px;
+}
+.sidebar li:hover {
+    background-color: #f4c2c2;
+}
+
+article {
+    padding: 30px;
+    width: 70%;
+}
+
+footer {
+    background-color: pink;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+button {
+    padding: 8px 15px;
+    margin-top: 10px;
+}
+textarea {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Classroom Seat Plan Organizer</h1>
+    <p>Santo Domingo Integrated High School</p>
+</header>
+
+<nav class="topnav">
+    <a onclick="showHome()">Home</a>
+
+    <div class="dropdown">
+        <a onclick="toggleDropdown('activitiesDrop')">Activities ▼</a>
+        <div class="dropdown-content" id="activitiesDrop">
+            <a onclick="showActivity(1)">Activity 1</a>
+            <a onclick="showActivity(2)">Activity 2</a>
+            <a onclick="showActivity(3)">Activity 3</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a onclick="toggleDropdown('assessmentDrop')">Assessment ▼</a>
+        <div class="dropdown-content" id="assessmentDrop">
+            <a onclick="showAssessment(1)">Assessment 1</a>
+            <a onclick="showAssessment(2)">Assessment 2</a>
+            <a onclick="showAssessment(3)">Assessment 3</a>
+        </div>
+    </div>
+
+    <a href="doc2.html">First Quarter</a>
+    <a href="doc3.html">Second Quarter</a>
+
+    <!-- ABOUT (UNCHANGED) -->
+    <div class="dropdown">
+        <a onmouseover="this.nextElementSibling.style.display='block'"
+           onmouseout="this.nextElementSibling.style.display='none'">
+           About ▼
+        </a>
+        <div class="dropdown-content"
+             onmouseover="this.style.display='block'"
+             onmouseout="this.style.display='none'">
+            <a href="https://www.facebook.com/ej.falcon.1048">AJ Pumihic</a>
+            <a href="https://www.facebook.com/stephenlee.claudio.7">Stephen Lee Claudio</a>
+            <a href="https://www.facebook.com/prince.ryan.desder">Prince Ryan Desder</a>
+            <a href="https://www.facebook.com/Johnzzzz.jEol">John Joel Paje</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+<nav class="sidebar">
+<ul>
+    <li onclick="showContent()">Content</li>
+    <li onclick="showObjectives()">Objectives</li>
+    <li onclick="showLegal()">Legal Basis</li>
+    <li onclick="showReference()">Reference</li>
+</ul>
+</nav>
+
+<article id="content">
+    <h1>Welcome SDIHS!</h1>
+    <p>
+        Batang Santo likas na mabait, matalino, at aktibo!<br>
+        School for talented students
+    </p>
+</article>
+
+</div>
+
+<footer>
+    <p>© 2026 Classroom Seat Plan Organizer. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleDropdown(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function hideDropdowns() {
+    document.getElementById("activitiesDrop").style.display = "none";
+    document.getElementById("assessmentDrop").style.display = "none";
+}
+
+function showHome() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>DepEd Mission</h1>
+        <p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education.</p>
+        <h1>DepEd Vision</h1>
+        <p>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential.</p>
+        <h1>Core Values</h1>
+        <p>Maka-Diyos, Maka-tao, Makakalikasan, Makabansa</p>
+    `;
+}
+
+function showContent() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>Content</h1>
+
+        <h2>What is the Classroom Seat Plan Organizer?</h2>
+        <p>
+            The Classroom Seat Plan Organizer is a digital program designed to help
+            teachers create organized and effective seating arrangements inside the
+            classroom. It allows teachers to plan where students will sit based on
+            different conditions such as names, gender, and academic performance.
+        </p>
+        <p>
+            The program aims to improve classroom management, promote fairness, and
+            support a better learning environment by providing flexible seating
+            options.
+        </p>
+
+        <h2>How to Use the Program</h2>
+        <p>
+            The user begins by selecting the number of rows and columns to match the
+            classroom layout. After setting the seating structure, the user inputs
+            the list of students. Student names are grouped into male and female
+            categories to support different seating arrangements.
+        </p>
+        <p>
+            Once all information is entered, the user chooses a seating feature and
+            the program automatically generates a seat plan.
+        </p>
+
+        <h2>Main Features</h2>
+
+        <h3>Randomized Seating</h3>
+        <p>
+            Students are assigned to seats randomly to ensure fairness and reduce
+            seating bias.
+        </p>
+
+        <h3>Alternating Seating (Male–Female)</h3>
+        <p>
+            Seats are arranged by alternating male and female students to maintain
+            balance in the classroom.
+        </p>
+
+        <h3>Alphabetical Seating (A–Z)</h3>
+        <p>
+            Students are seated in alphabetical order based on the first letter of
+            their names.
+        </p>
+
+        <h3>Reverse Alphabetical Seating (Z–A)</h3>
+        <p>
+            This feature arranges students from Z to A as an alternative structured
+            seating plan.
+        </p>
+
+        <h3>Grade-Based Seating</h3>
+        <p>
+            The user inputs each student’s average grade, and the seating plan is
+            arranged based on academic performance for better learning support.
+        </p>
+    `;
+}
+
+function showObjectives() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>Objectives</h1>
+        <p>• Improve classroom organization</p>
+        <p>• Enhance student focus</p>
+        <p>• Support effective teaching</p>
+    `;
+}
+
+function showObjectives() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>Objectives</h1>
+
+        <p>
+            • To provide teachers with an efficient and flexible tool for organizing
+            classroom seating arrangements based on classroom size, student data,
+            and instructional needs.
+        </p>
+
+        <p>
+            • To promote fairness, balance, and order in the classroom by offering
+            different seating methods such as random, alternating by gender,
+            alphabetical, and grade-based arrangements.
+        </p>
+
+        <p>
+            • To support effective classroom management and learning by helping
+            teachers assign seats that encourage focus, discipline, and positive
+            student interaction.
+        </p>
+    `;
+}
+
+function showLegal() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+         <h1>Legal Basis</h1>
+
+        <p>
+            This Classroom Seat Plan Organizer is supported by existing laws,
+            policies, and guidelines issued by the Department of Education (DepEd)
+            and the Government of the Philippines that promote effective classroom
+            management, safe learning environments, and the integration of
+            Information and Communication Technology (ICT) in education.
+        </p>
+
+        <p>
+            Under <strong>Republic Act No. 10533</strong>, also known as the
+            <em>Enhanced Basic Education Act of 2013</em>, schools are mandated to
+            improve the quality of basic education through learner-centered
+            approaches and effective classroom management practices. Organizing
+            classroom seating arrangements supports this mandate by helping create
+            an environment conducive to learning.
+        </p>
+
+        <p>
+            In addition, <strong>DepEd Order No. 42, s. 2016</strong>, titled
+            <em>Policy Guidelines on Daily Lesson Preparation</em>, emphasizes the
+            importance of planning classroom activities and learning environments.
+            Proper seating arrangements are part of instructional planning that
+            supports effective teaching and learning.
+        </p>
+
+        <p>
+            Furthermore, DepEd facility and safety guidelines state that classroom
+            seating arrangements should be <strong>flexible</strong> and adjusted
+            according to the needs of the class and learning activities. This
+            supports the use of a digital system that allows teachers to organize,
+            modify, and manage seating plans efficiently.
+        </p>
+
+        <p>
+            The use of digital tools such as this program is also aligned with
+            DepEd’s ICT integration initiatives, which encourage schools to utilize
+            technology to improve teaching practices, classroom organization, and
+            learning outcomes.
+        </p>
+    `;
+}
+
+function showReference() {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>Reference</h1>
+
+        <p>
+            Republic Act No. 10533 – Enhanced Basic Education Act of 2013<br>
+            <a href="https://www.officialgazette.gov.ph/2013/05/15/republic-act-no-10533/"
+               target="_blank">
+               https://www.officialgazette.gov.ph/2013/05/15/republic-act-no-10533/
+            </a>
+        </p>
+
+        <p>
+            DepEd Order No. 42, s. 2016 – Policy Guidelines on Daily Lesson Preparation<br>
+            <a href="https://www.deped.gov.ph/2016/06/17/do-42-s-2016-policy-guidelines-on-daily-lesson-preparation-for-the-k-to-12-basic-education-program/"
+               target="_blank">
+               https://www.deped.gov.ph/2016/06/17/do-42-s-2016/
+            </a>
+        </p>
+
+        <p>
+            DepEd School Facilities and Classroom Management Guidelines<br>
+            <a href="https://www.deped.gov.ph"
+               target="_blank">
+               https://www.deped.gov.ph
+            </a>
+        </p>
+
+        <p>
+            DepEd ICT Integration and Educational Technology Initiatives<br>
+            <a href="https://www.deped.gov.ph/category/issuances/deped-orders/"
+               target="_blank">
+               https://www.deped.gov.ph/category/issuances/deped-orders/
+            </a>
+        </p>
+    `;
+}
+
+/* ========= INTERACTIVE ACTIVITIES ========= */
+
+function showActivity(num) {
+    hideDropdowns();
+
+    if (num === 1) {
+        document.getElementById("content").innerHTML = `
+            <h1>Activity 1: Name Order Randomizer</h1>
+            <textarea id="names" rows="5" placeholder="Enter student names (one per line)"></textarea>
+            <br><button onclick="randomizeSeats()">Randomize</button>
+            <h3>Result:</h3>
+            <div id="output"></div>
+        `;
+    }
+
+    if (num === 2) {
+        document.getElementById("content").innerHTML = `
+            <h1>Activity 2: Gender Alternation </h1>
+            <textarea id="female" rows="4" placeholder="Female students"></textarea><br>
+            <textarea id="male" rows="4" placeholder="Male students"></textarea><br>
+            <button onclick="alternateSeats()">Generate</button>
+            <h3>Result:</h3>
+            <div id="output"></div>
+        `;
+    }
+
+    if (num === 3) {
+        document.getElementById("content").innerHTML = `
+            <h1>Activity 3: Alphabetical Order</h1>
+            <textarea id="names" rows="5" placeholder="Enter student names"></textarea>
+            <br><button onclick="sortSeats()">Sort A–Z</button>
+            <h3>Result:</h3>
+            <div id="output"></div>
+        `;
+    }
+}
+
+function randomizeSeats() {
+    let names = document.getElementById("names").value.split("\n");
+    names.sort(() => Math.random() - 0.5);
+    document.getElementById("output").innerHTML = names.join("<br>");
+}
+
+function alternateSeats() {
+    let females = document.getElementById("female").value.split("\n");
+    let males = document.getElementById("male").value.split("\n");
+    let result = [];
+
+    while (females.length || males.length) {
+        if (females.length) result.push(females.shift());
+        if (males.length) result.push(males.shift());
+    }
+    document.getElementById("output").innerHTML = result.join("<br>");
+}
+
+function sortSeats() {
+    let names = document.getElementById("names").value.split("\n").sort();
+    document.getElementById("output").innerHTML = names.join("<br>");
+}
+
+/* ========= INTERACTIVE ASSESSMENTS ========= */
+
+function showAssessment(num) {
+    hideDropdowns();
+    document.getElementById("content").innerHTML = `
+        <h1>Assessment ${num}</h1>
+        <form id="quiz">
+            <p>1. What is the main purpose of a seat plan organizer?</p>
+            <input type="radio" name="q1" value="1">Organize seating<br>
+            <input type="radio" name="q1">Decorate classroom<br>
+
+            <p>2. What seating method is fair?</p>
+            <input type="radio" name="q2" value="1">Random seating<br>
+            <input type="radio" name="q2">Fixed seating<br>
+
+            <p>3. Alphabetical seating uses?</p>
+            <input type="radio" name="q3" value="1">Student names<br>
+            <input type="radio" name="q3">Height<br>
+
+            <p>4. Alternating seating balances?</p>
+            <input type="radio" name="q4" value="1">Gender<br>
+            <input type="radio" name="q4">Grades<br>
+
+            <p>5. Why is seating important?</p>
+            <input type="radio" name="q5" value="1">Class management<br>
+            <input type="radio" name="q5">Wall design<br>
+
+            <br><button type="button" onclick="checkQuiz()">Submit</button>
+        </form>
+        <h3 id="score"></h3>
+    `;
+}
+
+function checkQuiz() {
+    let score = document.querySelectorAll('input[value="1"]:checked').length;
+    document.getElementById("score").innerText = "Score: " + score + "/5";
+}
+</script>
+
+</body>
+</html>
